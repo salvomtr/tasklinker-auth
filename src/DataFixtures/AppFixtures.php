@@ -8,9 +8,14 @@ use App\Entity\Statut;
 use App\Entity\Tache;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Persistence\ObjectManager;
+use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 
 class AppFixtures extends Fixture
 {
+    public function __construct(private UserPasswordHasherInterface $hasher)
+    {
+    }
+
     public function load(ObjectManager $manager): void
     {
         // Créer des employés
@@ -22,6 +27,8 @@ class AppFixtures extends Fixture
             $employe->setEmail("user$i@example.com");
             $employe->setStatut("CDI");
             $employe->setDateEntree(new \DateTime('-'.mt_rand(1, 5).' years'));
+            $employe->setPassword($this->hasher->hashPassword($employe, 'password'));
+            $employe->setRoles($i === 1 ? ['ROLE_ADMIN'] : []);
             $manager->persist($employe);
             $employes[] = $employe;
         }
@@ -59,4 +66,5 @@ class AppFixtures extends Fixture
 
         $manager->flush();
     }
+
 }
