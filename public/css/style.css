@@ -490,6 +490,99 @@ form .select2-container--default .select2-selection--multiple .select2-selection
     font-size: 16px;
 }
 
+/* ===== Pages déconnectées (bienvenue, inscription, connexion) ===== */
+body.logout-page {
+    background: url("../img/bg-logout.png") center center no-repeat;
+    background-size: cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+}
+
+header.logout-header {
+    background: transparent;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+div#main-content-logout {
+    background: #4D8077;
+    width: 710px;
+    max-width: 100%;
+    margin: auto;
+    border-radius: 30px;
+    padding: 75px 0;
+}
+
+div#main-content-logout form {
+    margin: auto;
+    width: 350px;
+}
+
+div#main-content-logout h1 {
+    font-size: 34px;
+    font-weight: 700;
+    line-height: 46px;
+    text-align: center;
+    color: #ffffff;
+    margin-top: 0;
+}
+
+div#main-content-logout label,
+div#main-content-logout p {
+    color: #ffffff;
+}
+
+div#main-content-logout p {
+    text-align: center;
+    font-size: 18px;
+    margin-top: 40px;
+}
+
+div#main-content-logout .subtitle {
+    font-size: 22px;
+}
+
+div#main-content-logout .button {
+    width: 225px;
+    height: 75px;
+    margin-left: auto;
+    margin-right: auto;
+    justify-content: center;
+}
+
+a.button.login-button {
+    margin-top: 65px;
+    background: #1C5B50;
+    color: #ffffff;
+}
+
+a.link-logout {
+    display: block;
+    margin-top: 20px;
+    font-size: 14px;
+    text-align: center;
+    color: #ffffff;
+}
+
+.separator {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 400px;
+    margin: 35px auto;
+    color: #ffffff;
+}
+
+.separator hr {
+    width: 130px;
+    height: 1px;
+    border: none;
+    background: #ffffff;
+}
+
 @media (max-width: 992px) {
     nav {
         width: 150px;
