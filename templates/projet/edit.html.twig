@@ -7,6 +7,10 @@
     {{ form_start(form) }}
 
     {{ form_row(form.nom) }}
+    <div class="form-flex">
+        {{ form_row(form.dateDebut) }}
+        {{ form_row(form.deadline) }}
+    </div>
     {{ form_row(form.employes) }}
 
     <button class="button button-submit">Enregistrer</button>

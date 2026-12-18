@@ -37,10 +37,10 @@ class Employe implements UserInterface, PasswordAuthenticatedUserInterface
     #[Assert\Length(max: 255)]
     private ?string $email = null;
 
-    #[ORM\Column(length: 255)]
-    #[Assert\NotBlank(message: 'Le statut est obligatoire.')]
-    #[Assert\Length(max: 255)]
-    private ?string $statut = null;
+    #[ORM\Column(length: 50)]
+    #[Assert\NotBlank(message: 'Le contrat est obligatoire.')]
+    #[Assert\Length(max: 50)]
+    private ?string $contrat = null;
 
     #[ORM\Column(type: Types::DATE_MUTABLE)]
     #[Assert\NotNull(message: 'La date d\'entrée est obligatoire.')]
@@ -52,6 +52,8 @@ class Employe implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column]
     private ?string $password = null;
 
+    #[ORM\Column(options: ['default' => true])]
+    private bool $actif = true;
 
     #[ORM\ManyToMany(targetEntity: Projet::class, mappedBy: 'employes')]
     private Collection $projets;
@@ -88,10 +90,17 @@ class Employe implements UserInterface, PasswordAuthenticatedUserInterface
         return $this;
     }
 
-    public function getStatut(): ?string { return $this->statut; }
+    public function getContrat(): ?string { return $this->contrat; }
 
-    public function setStatut(?string $statut): static {
-        $this->statut = $statut;
+    public function setContrat(?string $contrat): static {
+        $this->contrat = $contrat;
+        return $this;
+    }
+
+    public function isActif(): bool { return $this->actif; }
+
+    public function setActif(bool $actif): static {
+        $this->actif = $actif;
         return $this;
     }
 
