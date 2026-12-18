@@ -9,6 +9,8 @@ use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Form\Extension\Core\Type\DateType;
+use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
+use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 
 class EmployeType extends AbstractType
 {
@@ -18,7 +20,18 @@ class EmployeType extends AbstractType
             ->add('nom')
             ->add('prenom')
             ->add('email')
-            ->add('statut')
+            ->add('contrat', ChoiceType::class, [
+                'label' => 'Contrat',
+                'choices' => [
+                    'CDI' => 'CDI',
+                    'CDD' => 'CDD',
+                    'Freelance' => 'Freelance',
+                ],
+            ])
+            ->add('actif', CheckboxType::class, [
+                'label' => 'Actif',
+                'required' => false,
+            ])
             ->add('dateEntree', DateType::class, [
                 'widget' => 'single_text',
                 'label' => 'Date d\'entrée',

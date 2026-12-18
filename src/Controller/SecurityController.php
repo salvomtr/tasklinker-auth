@@ -28,7 +28,7 @@ class SecurityController extends AbstractController
     ): Response {
         $employe = new Employe();
         // Valeurs par défaut demandées par l'énoncé
-        $employe->setStatut('CDI');
+        $employe->setContrat('CDI');
         $employe->setDateEntree(new \DateTime());
 
         $form = $this->createForm(RegistrationType::class, $employe);

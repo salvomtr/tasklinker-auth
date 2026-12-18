@@ -3,6 +3,7 @@
 namespace App\Form;
 
 use App\Entity\Employe;
+use App\Entity\Etiquette;
 use App\Entity\Projet;
 use App\Entity\Statut;
 use App\Entity\Tache;
@@ -44,6 +45,16 @@ class TacheType extends AbstractType
                 'label' => 'Membre',
                 'placeholder' => '',
                 'choices' => $options['projet']->getEmployes()->toArray(),
+            ])
+
+            ->add('etiquettes', EntityType::class, [
+                'class' => Etiquette::class,
+                'choice_label' => 'nom',
+                'multiple' => true,
+                'required' => false,
+                'label' => 'Étiquettes',
+                'choices' => $options['projet']->getEtiquettes()->toArray(),
+                'attr' => ['class' => 'select2'],
             ]);
     }
 

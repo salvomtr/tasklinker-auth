@@ -3,6 +3,8 @@
 namespace App\Entity;
 
 use App\Repository\TacheRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
@@ -34,6 +36,17 @@ class Tache
     #[ORM\ManyToOne(inversedBy: 'taches')]
     #[ORM\JoinColumn(nullable: true, onDelete: 'SET NULL')]
     private ?Employe $employe = null;
+
+    
+    //Coté proprietaire dcotrine creé la tbla tache_etiquette
+    #[ORM\ManyToMany(targetEntity: Etiquette::class, inversedBy: 'taches')]
+    #[ORM\JoinTable(name: 'tache_etiquette')]
+    private Collection $etiquettes;
+
+    public function __construct()
+    {
+        $this->etiquettes = new ArrayCollection();
+    }
 
     public function getId(): ?int
     {
@@ -103,6 +116,26 @@ class Tache
     public function setEmploye(?Employe $employe): static
     {
         $this->employe = $employe;
+        return $this;
+    }
+    
+    /** @return Collection<int, Etiquette> */
+    public function getEtiquettes(): Collection
+    {
+        return $this->etiquettes;
+    }
+
+    public function addEtiquette(Etiquette $etiquette): static
+    {
+        if (!$this->etiquettes->contains($etiquette)) {
+            $this->etiquettes->add($etiquette);
+        }
+        return $this;
+    }
+
+    public function removeEtiquette(Etiquette $etiquette): static
+    {
+        $this->etiquettes->removeElement($etiquette);
         return $this;
     }
 }

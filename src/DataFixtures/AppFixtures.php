@@ -3,6 +3,8 @@
 namespace App\DataFixtures;
 
 use App\Entity\Employe;
+use App\Entity\Creneau;
+use App\Entity\Etiquette;
 use App\Entity\Projet;
 use App\Entity\Statut;
 use App\Entity\Tache;
@@ -25,7 +27,7 @@ class AppFixtures extends Fixture
             $employe->setPrenom("Prenom$i");
             $employe->setNom("Nom$i");
             $employe->setEmail("user$i@example.com");
-            $employe->setStatut("CDI");
+            $employe->setContrat("CDI");
             $employe->setDateEntree(new \DateTime('-'.mt_rand(1, 5).' years'));
             $employe->setPassword($this->hasher->hashPassword($employe, 'password'));
             $employe->setRoles($i === 1 ? ['ROLE_ADMIN'] : []);
@@ -37,6 +39,8 @@ class AppFixtures extends Fixture
         $projet = new Projet();
         $projet->setNom('Projet Alpha');
         $projet->setArchive(false);
+        $projet->setDateDebut(new \DateTime('-1 month'));
+        $projet->setDeadline(new \DateTime('+2 months'));
         foreach ($employes as $employe) {
             $projet->addEmploye($employe);
         }
@@ -51,6 +55,16 @@ class AppFixtures extends Fixture
             $manager->persist($statut);
             $statuts[] = $statut;
         }
+        
+        // Créer des étiquettes
+        $etiquettes = [];
+        foreach (['Urgent', 'Bug', 'Amélioration'] as $nomEtiquette) {
+            $etiquette = new Etiquette();
+            $etiquette->setNom($nomEtiquette);
+            $projet->addEtiquette($etiquette);
+            $manager->persist($etiquette);
+            $etiquettes[] = $etiquette;
+        }
 
         // Créer des tâches
         for ($j = 1; $j <= 10; $j++) {
@@ -62,6 +76,17 @@ class AppFixtures extends Fixture
             $tache->setStatut($statuts[array_rand($statuts)]);
             $tache->setEmploye($employes[array_rand($employes)]);
             $manager->persist($tache);
+            
+            // Une étiquette au hasard sur chaque tâche
+            $tache->addEtiquette($etiquettes[array_rand($etiquettes)]);
+
+            // Un créneau de 2 heures renseigné par l'employé assigné
+            $creneau = new Creneau();
+            $creneau->setDebut(new \DateTime("+$j days 09:00"));
+            $creneau->setFin(new \DateTime("+$j days 11:00"));
+            $creneau->setEmploye($tache->getEmploye());
+            $creneau->setTache($tache);
+            $manager->persist($creneau);
         }
 
         $manager->flush();

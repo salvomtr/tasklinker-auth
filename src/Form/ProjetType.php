@@ -7,6 +7,7 @@ use App\Entity\Projet;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
+use Symfony\Component\Form\Extension\Core\Type\DateType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
@@ -17,6 +18,15 @@ class ProjetType extends AbstractType
         $builder
             ->add('nom', TextType::class, [
                 'label' => 'Titre du projet',
+            ])
+            ->add('dateDebut', DateType::class, [
+                'widget' => 'single_text',
+                'label' => 'Date de début',
+            ])
+            ->add('deadline', DateType::class, [
+                'widget' => 'single_text',
+                'label' => 'Deadline',
+                'required' => false,
             ])
             ->add('employes', EntityType::class, [
                 'class' => Employe::class,

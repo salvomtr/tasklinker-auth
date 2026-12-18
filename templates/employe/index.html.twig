@@ -8,7 +8,7 @@
         <thead>
         <tr>
             <th>Prénom, Nom</th>
-            <th>Statut</th>
+            <th>Contrat</th>
             <th>Actions</th>
         </tr>
         </thead>
@@ -26,7 +26,7 @@
                         </div>
                     </div>
                 </td>
-                <td>{{ employe.statut }}</td>
+                <td>{{ employe.contrat }}</td>
                 <td>
                     <a href="{{ path('app_employe_edit', { id: employe.id }) }}" class="button button-edit-team">Éditer</a>
                     <a href="{{ path('app_employe_delete', { id: employe.id }) }}" class="delete-team">Supprimer</a>

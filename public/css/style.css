@@ -409,6 +409,13 @@ form input, form select, form textarea {
     border-radius: 4px;
 }
 
+form input[type="checkbox"] {
+    width: 22px;
+    height: 22px;
+    margin: 0 0 24px 0;
+    accent-color: #1F5B50;
+}
+
 form {
     width: 320px;
 }
