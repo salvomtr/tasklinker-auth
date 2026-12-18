@@ -9,6 +9,7 @@
         <tr>
             <th>Prénom, Nom</th>
             <th>Contrat</th>
+            <th>Rôle</th>
             <th>Actions</th>
         </tr>
         </thead>
@@ -27,6 +28,7 @@
                     </div>
                 </td>
                 <td>{{ employe.contrat }}</td>
+                <td>{{ 'ROLE_ADMIN' in employe.roles ? 'Chef de projet' : 'Collaborateur' }}</td>
                 <td>
                     <a href="{{ path('app_employe_edit', { id: employe.id }) }}" class="button button-edit-team">Éditer</a>
                     <a href="{{ path('app_employe_delete', { id: employe.id }) }}" class="delete-team">Supprimer</a>

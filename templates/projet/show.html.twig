@@ -11,12 +11,13 @@
                 </div>
             {% endfor %}
         </div>
-
+        {% if is_granted('ROLE_ADMIN') %}
         <div class="project-actions">
             <a class="button" href="{{ path('app_projet_edit', { id: projet.id }) }}">
                 Inviter des membres
             </a>
         </div>
+        {% endif %}
     </div>
 {% endblock %}
 

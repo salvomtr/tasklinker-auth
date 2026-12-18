@@ -11,6 +11,7 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 
 final class ProjetController extends AbstractController
@@ -39,6 +40,7 @@ final class ProjetController extends AbstractController
 
 
     #[Route('/projet/{id}/edit', name: 'app_projet_edit')]
+    #[IsGranted('ROLE_ADMIN')]
     public function edit(Projet $projet, Request $request, EntityManagerInterface $em): Response
     {
         if ($projet->isArchive()) {
@@ -62,6 +64,7 @@ final class ProjetController extends AbstractController
 
 
     #[Route('/projet/add', name: 'app_projet_add')]
+    #[IsGranted('ROLE_ADMIN')]
     public function new(Request $request, EntityManagerInterface $em): Response
     {
         $projet = new Projet();
@@ -95,6 +98,7 @@ final class ProjetController extends AbstractController
 
 
     #[Route('/projet/{id}/archive', name: 'app_projet_archive')]
+    #[IsGranted('ROLE_ADMIN')]
     public function archive(Projet $projet, EntityManagerInterface $em): Response
     {
         $projet->setArchive(true);
