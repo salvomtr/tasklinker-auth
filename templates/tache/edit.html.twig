@@ -10,6 +10,7 @@
     {{ form_row(form.deadline) }}
     {{ form_row(form.statut) }}
     {{ form_row(form.employe) }}
+    {{ form_row(form.etiquettes) }}
     <button class="button button-submit">Enregistrer</button>
     <a href="{{ path('app_tache_delete', { id: tache.id }) }}" class="delete-task">Supprimer la tâche</a>
     {{ form_end(form) }}
