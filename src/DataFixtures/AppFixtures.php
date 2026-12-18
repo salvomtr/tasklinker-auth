@@ -2,8 +2,8 @@
 
 namespace App\DataFixtures;
 
-use App\Entity\Employe;
 use App\Entity\Creneau;
+use App\Entity\Employe;
 use App\Entity\Etiquette;
 use App\Entity\Projet;
 use App\Entity\Statut;
@@ -55,7 +55,7 @@ class AppFixtures extends Fixture
             $manager->persist($statut);
             $statuts[] = $statut;
         }
-        
+
         // Créer des étiquettes
         $etiquettes = [];
         foreach (['Urgent', 'Bug', 'Amélioration'] as $nomEtiquette) {
@@ -76,7 +76,7 @@ class AppFixtures extends Fixture
             $tache->setStatut($statuts[array_rand($statuts)]);
             $tache->setEmploye($employes[array_rand($employes)]);
             $manager->persist($tache);
-            
+
             // Une étiquette au hasard sur chaque tâche
             $tache->addEtiquette($etiquettes[array_rand($etiquettes)]);
 
@@ -89,7 +89,21 @@ class AppFixtures extends Fixture
             $manager->persist($creneau);
         }
 
+        // Un deuxième projet, sans user2, pour tester les droits d'accès
+        $projetBeta = new Projet();
+        $projetBeta->setNom('Projet Beta');
+        $projetBeta->setDateDebut(new \DateTime());
+        $projetBeta->addEmploye($employes[0]); // user1 (chef de projet)
+        $projetBeta->addEmploye($employes[2]); // user3
+        $manager->persist($projetBeta);
+
+        foreach (['To Do', 'Doing', 'Done'] as $nomStatut) {
+            $statut = new Statut();
+            $statut->setNom($nomStatut);
+            $statut->setProjet($projetBeta);
+            $manager->persist($statut);
+        }
+
         $manager->flush();
     }
-
 }

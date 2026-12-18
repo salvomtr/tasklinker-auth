@@ -2,6 +2,7 @@
 
 namespace App\Repository;
 
+use App\Entity\Employe;
 use App\Entity\Projet;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
@@ -20,6 +21,23 @@ class ProjetRepository extends ServiceEntityRepository
     {
         return $this->createQueryBuilder('p')
             ->andWhere('p.archive = false')
+            ->orderBy('p.nom', 'ASC')
+            ->getQuery()
+            ->getResult();
+    }
+
+    
+    /**
+     * Projets non archivés dont l'employé fait partie
+     * @return Projet[]
+     */
+    public function findNonArchivesByEmploye(Employe $employe): array
+    {
+        return $this->createQueryBuilder('p')
+            ->innerJoin('p.employes', 'e')
+            ->andWhere('e = :employe')
+            ->andWhere('p.archive = false')
+            ->setParameter('employe', $employe)
             ->orderBy('p.nom', 'ASC')
             ->getQuery()
             ->getResult();
