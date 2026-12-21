@@ -12,7 +12,12 @@ class HomeController extends AbstractController
     #[Route('/', name: 'app_home')]
     public function index(ProjetRepository $projetRepository): Response
     {
-        $projets = $projetRepository->findBy(['archive' => false]);
+        // Le chef de projet voit tous les projets, les autres seulement les leurs
+        if ($this->isGranted('ROLE_ADMIN')) {
+            $projets = $projetRepository->findNonArchives();
+        } else {
+            $projets = $projetRepository->findNonArchivesByEmploye($this->getUser());
+        }
 
         return $this->render('home/index.html.twig', [
             'projets' => $projets,

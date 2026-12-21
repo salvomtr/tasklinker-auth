@@ -12,11 +12,12 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
 
-class  TacheController extends AbstractController
+class TacheController extends AbstractController
 {
     #[Route('/projet/{projet}/statut/{statut}/tache/add', name: 'app_tache_add')]
     public function add(Request $request, Projet $projet, Statut $statut, EntityManagerInterface $em): Response
     {
+        $this->denyAccessUnlessGranted('PROJET_ACCESS', $projet);
 
         if ($projet->isArchive()) {
             throw $this->createNotFoundException('Ce projet est archivé.');
@@ -47,6 +48,8 @@ class  TacheController extends AbstractController
     #[Route('/tache/{id}/edit', name: 'app_tache_edit')]
     public function edit(Request $request, Tache $tache, EntityManagerInterface $em): Response
     {
+        $this->denyAccessUnlessGranted('PROJET_ACCESS', $tache->getProjet());
+        
         if ($tache->getProjet()->isArchive()) {
             throw $this->createNotFoundException('Ce projet est archivé.');
         }
@@ -71,6 +74,8 @@ class  TacheController extends AbstractController
     #[Route('/tache/{id}/delete', name: 'app_tache_delete')]
     public function delete(Tache $tache, EntityManagerInterface $em): Response
     {
+        $this->denyAccessUnlessGranted('PROJET_ACCESS', $tache->getProjet());
+
         if ($tache->getProjet()->isArchive()) {
             throw $this->createNotFoundException('Ce projet est archivé.');
         }

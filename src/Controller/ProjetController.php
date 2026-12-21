@@ -29,6 +29,8 @@ final class ProjetController extends AbstractController
     #[Route('/projet/{id<\d+>}', name: 'app_projet_show')]
     public function show(Projet $projet): Response
     {
+        $this->denyAccessUnlessGranted('PROJET_ACCESS', $projet);
+
         if ($projet->isArchive()) {
             throw $this->createNotFoundException('Ce projet est archivé.');
         }
