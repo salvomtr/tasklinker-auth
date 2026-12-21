@@ -1,0 +1,10 @@
+{% extends 'security/base-logout.html.twig' %}
+
+{% block title %}Accès refusé{% endblock %}
+
+{% block body %}
+    <h1>Accès refusé</h1>
+    <p class="subtitle">Erreur 403</p>
+    <p>Vous n'avez pas les droits nécessaires pour accéder à cette page.</p>
+    <a href="{{ path('app_home') }}" class="button login-button">Retour à l'accueil</a>
+{% endblock %}

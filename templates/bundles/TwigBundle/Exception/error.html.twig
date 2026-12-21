@@ -1,0 +1,10 @@
+{% extends 'security/base-logout.html.twig' %}
+
+{% block title %}Erreur{% endblock %}
+
+{% block body %}
+    <h1>Une erreur est survenue</h1>
+    <p class="subtitle">Erreur {{ status_code }}</p>
+    <p>Un problème est survenu de notre côté. Veuillez réessayer plus tard.</p>
+    <a href="{{ path('app_home') }}" class="button login-button">Retour à l'accueil</a>
+{% endblock %}
