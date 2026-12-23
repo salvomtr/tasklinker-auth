@@ -86,6 +86,14 @@ header {
 
 div#current-user {
     height: 55px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+div#current-user a.avatar {
+    color: #ffffff;
+    font-weight: 700;
+    text-decoration: none;
 }
 
 div#title-page h1 {

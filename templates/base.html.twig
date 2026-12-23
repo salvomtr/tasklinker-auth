@@ -35,7 +35,13 @@
 
     <main>
         <header>
-            <div id="current-user"></div>
+            <div id="current-user">
+                {% if app.user %}
+                    <a href="{{ path('app_logout') }}" class="avatar" title="Se déconnecter">
+                        {{ app.user.prenom|slice(0, 1)|upper ~ app.user.nom|slice(0, 1)|upper }}
+                    </a>
+                {% endif %}
+            </div>
 
             {# ✅ Titre uniquement dans le h1 (pas de div ici) #}
             <div id="title-page">
